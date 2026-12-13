@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Hypertrophy Economics}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $\sum_{k\ge1}2^{1-k}$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\vspace{-1.2cm}\Large The Gym Mirror Selfie: Diminishing Returns, the Tragedy of the Commons, and a Proof That Infinitely Many Gym Selfies Are Worth Exactly Two}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent We study the consecutive gym mirror selfie, posted by gym bros and gym girls alike. Likes on the $k$-th selfie in a row decay geometrically with a fitted ratio of $\hat q=0.505$, whose confidence interval contains $\tfrac12$. It follows that an infinite sequence of gym selfies is worth exactly two gym selfies. The optimal number of consecutive selfies is three, which already collects $87.5\%$ of everything the sequence will ever earn. Across posters, feed attention is a common-pool resource: with $n$ accounts, equilibrium posting exceeds the social optimum by a factor of $2n/(n+1)$, which is $1.98$ for a feed of 100 gym accounts, and the feed dissipates $96\%$ of its attention. A Pigouvian tax of about half a selfie per selfie restores efficiency. The only efficient market structure is a feed with exactly one gym account.
+\end{abstract}
+
+\section{Diminishing Returns to the Pump}
+
+\begin{definition}[Selfie sequence]\label{def:seq}
+A \emph{selfie sequence} is a run of mirror selfies posted by the same account with no intervening non-gym content. The $k$-th selfie in the run receives
+\begin{equation}\label{eq:decay}
+  L_k = L_1\,q^{\,k-1}\qquad\text{likes},\qquad 0<q<1,
+\end{equation}
+where $L_1$ is the reception of the first selfie and $q$ is the \emph{retention ratio}: the fraction of the audience still impressed by the same lat spread.
+\end{definition}
+
+\begin{theorem}[Infinitely many gym selfies are worth exactly two]\label{thm:two}
+The total likes earned by a selfie sequence of any length are bounded by
+\[
+  \sum_{k=1}^{\infty} L_k=\frac{L_1}{1-q},
+\]
+and the first $K$ selfies collect a fraction $1-q^K$ of this total. In particular, if $q=\tfrac12$, an infinite sequence of gym mirror selfies earns exactly $2L_1$: it is worth exactly two selfies. The first three collect $87.5\%$ of it.
+\end{theorem}
+
+\begin{proof}
+Geometric series: $\sum_{k=1}^{K}L_1q^{k-1}=L_1(1-q^K)/(1-q)$, which increases to $L_1/(1-q)$ as $K\to\infty$ because $0<q<1$. At $q=\tfrac12$ the limit is $2L_1$ and $1-2^{-3}=\tfrac78$.
+\end{proof}
+
+\noindent Figure~\ref{fig:proof} gives the proof without words. Selfie number one fills half of the rectangle, and every subsequent selfie fills half of what remains. No finite amount of posting fills it.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=5.2cm,y=1.35cm]
+  \fill[blue!35] (0,0) rectangle (1,1);
+  \fill[blue!25] (1,0) rectangle (1.5,1);
+  \fill[blue!17] (1.5,0) rectangle (1.75,1);
+  \fill[blue!11] (1.75,0) rectangle (1.875,1);
+  \fill[blue!7] (1.875,0) rectangle (1.9375,1);
+  \foreach \x in {1,1.5,1.75,1.875,1.9375,1.96875}{\draw (\x,0) -- (\x,1);}
+  \draw[thick] (0,0) rectangle (2,1);
+  \node[font=\small] at (0.5,0.5) {selfie 1};
+  \node[font=\small] at (1.25,0.5) {selfie 2};
+  \node[font=\footnotesize] at (1.625,0.5) {3};
+  \node[font=\scriptsize] at (1.8125,0.5) {4};
+  \draw[thick] (0,-0.12) -- (2,-0.12);
+  \draw (0,-0.06) -- (0,-0.18); \draw (2,-0.06) -- (2,-0.18);
+  \node[font=\footnotesize,anchor=north] at (1,-0.18) {total likes from infinitely many selfies $=2L_1$};
+\end{tikzpicture}
+\caption{Proof of Theorem~\ref{thm:two} at $q=\tfrac12$. Each block is one consecutive mirror selfie, with area proportional to its likes. The sequence converges to two selfies' worth of likes and never reaches it.}
+\label{fig:proof}
+\end{figure}
+
+\section{Calibration and the Optimal Number of Selfies}
+
+Table~\ref{tab:data} reports likes on a six-selfie sequence. The data are illustrative, as is the account. A regression of $\ln L_k$ on $k$ gives
+\[
+  \ln \hat L_k = 4.791 - 0.683\,(k-1),\qquad R^2=0.9996,
+\]
+so $\hat L_1=120.4$ and $\hat q=e^{-0.683}=0.505$, with a $95\%$ confidence interval of $[0.495,\,0.515]$ (standard error $0.0071$ on the slope, four degrees of freedom). We cannot reject $q=\tfrac12$, and Theorem~\ref{thm:two} applies: the account's lifetime selfie income is $\hat L_1/(1-\hat q)=243$ likes, or $2.02$ first selfies.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+selfie in sequence, $k$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+likes, $L_k$ & 124 & 59 & 31 & 15 & 8 & 4\\
+fitted, $\hat L_1\hat q^{\,k-1}$ & 120.4 & 60.8 & 30.7 & 15.5 & 7.9 & 4.0\\
+\bottomrule
+\end{tabular}
+\caption{Likes on six consecutive mirror selfies (illustrative). Same mirror, same lighting, same pump.}
+\label{tab:data}
+\end{table}
+
+\begin{proposition}[Optimal stopping]\label{prop:stop}
+Suppose each post carries a cost $c>0$, measured in likes: the attention of followers who scroll past, the risk of a mute, and the opportunity cost of a rest period spent on lighting. The poster maximises $\sum_{k=1}^{K}(L_k-c)$ by posting exactly
+\[
+  K^\star = 1+\left\lfloor \frac{\ln(L_1/c)}{\ln(1/q)}\right\rfloor
+\]
+selfies, provided $L_1\ge c$.
+\end{proposition}
+
+\begin{proof}
+Since $L_k$ is strictly decreasing, so is the marginal gain $L_k-c$, and the sum is maximised by posting while $L_k\ge c$. Now $L_1q^{k-1}\ge c$ if and only if $k-1\le \ln(L_1/c)/\ln(1/q)$, and the largest such integer $k$ is $K^\star$.
+\end{proof}
+
+\begin{corollary}[Three]\label{cor:three}
+With $\hat L_1=120.4$, $\hat q=0.505$ and an illustrative cost of $c=20$ likes, $\ln(L_1/c)/\ln(1/q)=2.63$ and $K^\star=3$. The optimal number of consecutive gym mirror selfies is three, and the fourth earns $15.5$ likes against a cost of $20$.
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.4cm,
+  xmin=0.5, xmax=6.5, ymin=0, ymax=140,
+  xtick={1,...,6},
+  xlabel={selfie in the sequence, $k$}, ylabel={likes},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+  \fill[red!7] (axis cs:3.5,0) rectangle (axis cs:6.5,140);
+  \node[font=\scriptsize,red!60!black,align=center] at (axis cs:5.0,72) {post at a loss};
+  \addplot[very thick,blue!70!black,domain=0.8:6.3,samples=100] {120.386*0.50531^(x-1)};
+  \addlegendentry{fitted $\hat L_1\hat q^{k-1}$, $\hat q=0.505$}
+  \addplot[only marks,mark=*,color=black] coordinates {(1,124) (2,59) (3,31) (4,15) (5,8) (6,4)};
+  \addlegendentry{observed (illustrative)}
+  \addplot[thick,dashed,red!70!black,domain=0.5:6.5] {20};
+  \addlegendentry{cost per post, $c=20$}
+  \node[font=\scriptsize,anchor=south] at (axis cs:3.25,40) {$K^\star=3$};
+\end{axis}
+\end{tikzpicture}
+\caption{Likes on consecutive mirror selfies (Table~\ref{tab:data}) and the fitted geometric decay. Posting pays while the curve is above the cost line, which it is for the first three selfies.}
+\label{fig:decay}
+\end{figure}
+
+\begin{remark}[Leg day]
+No selfie in the sample was taken on leg day. We treat this as a structural zero rather than missing data.
+\end{remark}
+
+\section{The Tragedy of the Feed}
+
+Corollary~\ref{cor:three} assumes a poster alone in the feed. In practice the feed is shared, and attention is what Hardin called a commons \cite{hardin1968}: each additional selfie lowers the likes on every other selfie, and each poster ignores that cost. As with fisheries \cite{gordon1954}, the result is overuse.
+
+\begin{definition}[Feed game]\label{def:game}
+There are $n\ge1$ accounts. Account $i$ posts $x_i\ge0$ selfies a week, and $X=\sum_i x_i$. Each selfie in the feed receives $A-bX$ likes, with $A,b>0$: the audience's attention is fixed and the feed is congested. Each selfie costs $c<A$. Account $i$ earns
+\[
+  \pi_i = x_i\,(A-c-bX)=x_i\,(\alpha-bX),\qquad \alpha:=A-c>0.
+\]
+Total attention rent is $W(X)=X(\alpha-bX)$, which is zero when the feed is saturated at $X_{\max}=\alpha/b$.
+\end{definition}
+
+\begin{theorem}[Tragedy of the gym feed]\label{thm:tragedy}
+The feed game has a unique Nash equilibrium \cite{nash1950}, in which every account posts $x_i=\alpha/((n+1)b)$ and total posting is
+\[
+  X^{N}=\frac{n}{n+1}\,X_{\max},\qquad\text{while the social optimum is}\qquad X^{S}=\frac12\,X_{\max}.
+\]
+Equilibrium overposting is $X^N/X^S=2n/(n+1)$, and the equilibrium rent is a fraction $4n/(n+1)^2$ of the optimal rent. For a feed of $n=100$ gym accounts, the feed carries $1.98$ times the optimal number of mirror selfies and dissipates $96.1\%$ of the available attention.
+\end{theorem}
+
+\begin{proof}
+$\pi_i$ is strictly concave in $x_i$, with $\partial\pi_i/\partial x_i=\alpha-bX-bx_i$. If some account posted $x_j>0$ while $\alpha-bX\le0$, its derivative would be negative, so in equilibrium $\alpha-bX>0$ and every account posts the interior amount $x_i=(\alpha-bX)/b$. Hence all $x_i$ are equal, and summing gives $X=n(\alpha-bX)/b$, i.e.\ $X^N=n\alpha/((n+1)b)$. The planner maximises $W(X)$, which is concave with maximum at $X^S=\alpha/(2b)$ and $W(X^S)=\alpha^2/(4b)$. At $X^N$, $\alpha-bX^N=\alpha/(n+1)$, so $W(X^N)=n\alpha^2/((n+1)^2b)$, and the ratio is $4n/(n+1)^2$. At $n=100$: $200/101=1.980$ and $400/10201=0.0392$.
+\end{proof}
+
+\noindent The game is Cournot's \cite{cournot1838} with selfies in place of output, and the efficiency loss $(n+1)^2/(4n)$ is its price of anarchy \cite{koutsoupias1999}, here $25.5$. In Simon's phrase, a wealth of information creates a poverty of attention \cite{simon1971}. A wealth of lat spreads does the same.
+
+\begin{corollary}[The only efficient feed]\label{cor:monopoly}
+$X^N=X^S$ if and only if $n=1$. A feed is efficient only if it contains exactly one gym account.
+\end{corollary}
+
+\begin{proof}
+$2n/(n+1)=1$ if and only if $n=1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.4cm,
+  xmin=0, xmax=1.05, ymin=0, ymax=0.3,
+  xlabel={total selfies in the feed, $X/X_{\max}$}, ylabel={attention rent, $W/(\alpha^2/b)$},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  ytick={0,0.1,0.2,0.25}, samples=120]
+  \addplot[very thick,blue!70!black,domain=0:1] {x*(1-x)};
+  \fill[green!50!black] (axis cs:0.5,0.25) circle (2.4pt);
+  \node[font=\scriptsize,anchor=south] at (axis cs:0.5,0.255) {optimum, $X^S=\tfrac12$};
+  \fill[orange!80!black] (axis cs:0.6667,0.2222) circle (2.2pt);
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.68,0.226) {Nash, $n=2$};
+  \fill[orange!80!black] (axis cs:0.8333,0.1389) circle (2.2pt);
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.845,0.143) {Nash, $n=5$};
+  \fill[red!75!black] (axis cs:0.9901,0.0098) circle (2.2pt);
+  \draw[gray] (axis cs:0.80,0.045) -- (axis cs:0.982,0.012);
+  \node[font=\scriptsize,anchor=east] at (axis cs:0.80,0.045) {Nash, $n=100$: $3.9\%$ of the optimum};
+\end{axis}
+\end{tikzpicture}
+\caption{Attention rent against total posting (Theorem~\ref{thm:tragedy}). The optimum posts half the saturation level. With two accounts the feed loses $11\%$ of its rent, with five it loses $44\%$, and with a hundred gym accounts nearly all of it.}
+\label{fig:commons}
+\end{figure}
+
+\begin{proposition}[Pigouvian selfie tax]\label{prop:pigou}
+A tax of
+\[
+  t^\star=\frac{n-1}{2n}\,\alpha
+\]
+per selfie implements the social optimum \cite{pigou1920}. It equals the likes that one marginal selfie removes from the other $n-1$ accounts at the optimum. For $n=100$, $t^\star=0.495\,\alpha$: roughly half of what a selfie earns in an empty feed.
+\end{proposition}
+
+\begin{proof}
+With the tax, $\alpha$ is replaced by $\alpha-t$ in Theorem~\ref{thm:tragedy}, so $X^N=n(\alpha-t)/((n+1)b)$. Setting this equal to $\alpha/(2b)$ gives $t=\alpha(n-1)/(2n)$. At the optimum each account posts $\alpha/(2bn)$, so one extra selfie lowers the likes of the other $n-1$ accounts by $b(n-1)\alpha/(2bn)=t^\star$.
+\end{proof}
+
+\noindent The tax may be paid in likes, which the platform would collect and destroy. We suggest it be levied at the mirror.
+
+\begin{remark}[Gender neutrality]
+The model contains no gender parameter. Gym bros and gym girls enter Definition~\ref{def:game} symmetrically, and all comparative statics with respect to gender are identically zero. The tragedy of the commons is an equal-opportunity tragedy.
+\end{remark}
+
+\begin{remark}[The mirror itself]
+The gym mirror is also a common-pool resource in the sense of Ostrom \cite{ostrom1990}: rivalrous, since only one person can hold the good angle, and hard to exclude anyone from. It is governed by the institutions her work predicts, namely an informal queue, monitoring by whoever is waiting for the squat rack, and graduated sanctions (a look, a sigh, a forum post).
+\end{remark}
+
+\section{Conclusion}
+
+Likes on consecutive gym mirror selfies halve with each post, so the whole infinite sequence is worth two selfies and the optimal run is three. Across accounts, attention in the feed is a commons, and equilibrium posting approaches twice the efficient level as the number of gym accounts grows, dissipating almost all of the attention there was to win. A Pigouvian tax of half a selfie per selfie would fix it, as would following one gym account. It belongs to a series of working papers that includes those on height \cite{edgar2026a}, body count \cite{edgar2026b} and the situationship \cite{edgar2026c}.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{cournot1838} A.~A. Cournot. \emph{Recherches sur les principes math\'ematiques de la th\'eorie des richesses}. Hachette, Paris, 1838.
+\bibitem{edgar2026a} J.~Edgar. On the hyperinflation of self-reported height on dating platforms. Working Paper No.\ $6'0''$, 2026.
+\bibitem{edgar2026b} J.~Edgar. On the conservation of body count. Working Paper No.\ $\sqrt2$, 2026.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{gordon1954} H.~S. Gordon. The economic theory of a common-property resource: The fishery. \emph{Journal of Political Economy}, 62(2):124--142, 1954.
+\bibitem{hardin1968} G.~Hardin. The tragedy of the commons. \emph{Science}, 162(3859):1243--1248, 1968.
+\bibitem{koutsoupias1999} E.~Koutsoupias and C.~H. Papadimitriou. Worst-case equilibria. In \emph{STACS 99}, Lecture Notes in Computer Science 1563, pages 404--413. Springer, 1999.
+\bibitem{nash1950} J.~F. Nash. Equilibrium points in $n$-person games. \emph{Proceedings of the National Academy of Sciences}, 36(1):48--49, 1950.
+\bibitem{ostrom1990} E.~Ostrom. \emph{Governing the Commons: The Evolution of Institutions for Collective Action}. Cambridge University Press, 1990.
+\bibitem{pigou1920} A.~C. Pigou. \emph{The Economics of Welfare}. Macmillan, London, 1920.
+\bibitem{simon1971} H.~A. Simon. Designing organizations for an information-rich world. In M.~Greenberger, editor, \emph{Computers, Communications, and the Public Interest}. Johns Hopkins Press, 1971.
+\end{thebibliography}
+
+\end{document}
